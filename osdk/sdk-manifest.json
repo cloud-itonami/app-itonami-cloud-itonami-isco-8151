@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-815-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8151",
+  "ontologySha256": "96d71cd7be4c7ccdca798be5efe19dab3a6f5e164c1536124780aa49f63a04c7",
+  "ontologyMetadataSha256": "ffdb7c6397d1c2ee6d86a967e857a1d31cd2b599c1b7ae78ae21402df66d186a",
+  "sdkTreeSha256": "d0f71fc0fa8b5588c25789b93932375beb3cee427dddd9b35a59db88c94b280b",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8d497b9df1fef8397a0a5c23f7eec8ce8a64256b870ca21429e59992db1876e2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9aeaca98866e541905aeafa7ddf39fea0043842e4ee39d376d2afd31dafa6cc0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ac088f651dcbae63408aa7943dd37b13d4b089f9a4adf8376fd1baf58cda41ae"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToTask.ts",
+      "sha256": "93a04ab69475a98748fdcd450a55de04a5e6ff4c4648635a1f67a1d4b48fc39d"
+    },
+    {
+      "path": "sdk/ontology/actions/closeShiftRoster.ts",
+      "sha256": "cc682f8008e62c739693c6ba36b717abfb97ba69478ec50e774e35033c5a8983"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchSupplyOrder.ts",
+      "sha256": "639ffb162ade316e132be01c6e00e496f770943443d906a9cbf70abd9e1300e3"
+    },
+    {
+      "path": "sdk/ontology/actions/flagMachineMaintenance.ts",
+      "sha256": "151efde9a6e1ddae59e8f711ed2f05b20bedc182625e1ad2c6daa113edfe0421"
+    },
+    {
+      "path": "sdk/ontology/actions/updateTaskProgress.ts",
+      "sha256": "600e493d21aea7957a2507b071e7f8e1b67b8bc8cb540ec782b76f28ed271ee6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e2e8c6766c50e6cc31554cb46eed6a9e0d79f23bc67375a25c51e919eb865840"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c251b1ae95aae7e7c439de1acf04f5ec1e2e8955305376ebc9bdbae560a3f6db"
+    },
+    {
+      "path": "sdk/ontology/objects/MillTaskRecord.ts",
+      "sha256": "d35a19ca068b8238bda5c6839b088ea04ebd21a79aabce69a70f645a311f8df9"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiftRoster.ts",
+      "sha256": "59c6978bbba92b8a924c92b24dae74259e72fb35ba2ba7a8eef3ac6fb9582ebb"
+    },
+    {
+      "path": "sdk/ontology/objects/SpinningCrewMember.ts",
+      "sha256": "5e7d360960ce41a855a15758188287773744747c027f88fe17c108f192ae40c1"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainOrder.ts",
+      "sha256": "72342a506238fcabaad91a594c86fe1332759486dbb68ee046d0d98c2e31fc93"
+    },
+    {
+      "path": "sdk/ontology/objects/WindingMachine.ts",
+      "sha256": "6e3840467afecc7ab7d3a62600471579268952df8c163e47a38f4ced6c5839d3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
