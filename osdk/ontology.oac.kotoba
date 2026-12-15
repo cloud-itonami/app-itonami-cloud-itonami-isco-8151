@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8151
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.spinningcoordisco8151.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8151")
+  (:iri-base "https://itonami.cloud/ns/spinning-coord-isco-8151#")
+
+  (class :spinning-coord-isco-8151/SpinningCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:spinning-coord-isco-8151/DomainGovernedArtifact])
+    (:primary-key :spinning-coord-isco-8151/entityId)
+    (:required [:spinning-coord-isco-8151/entityId :spinning-coord-isco-8151/crewName :spinning-coord-isco-8151/iscoCode :spinning-coord-isco-8151/certificationLevel :spinning-coord-isco-8151/activeStatus :spinning-coord-isco-8151/lastSyncedAt])
+    (:invariant "All state transitions through the :govern step must pass governor approval before reaching :decide; no task assignment or machine flag chang")
+    (:meaning "governor"))
+
+  (class :spinning-coord-isco-8151/MillTaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spinning-coord-isco-8151/DomainGovernedArtifact])
+    (:primary-key :spinning-coord-isco-8151/entityId)
+    (:required [:spinning-coord-isco-8151/entityId :spinning-coord-isco-8151/taskDescription :spinning-coord-isco-8151/priorityTier :spinning-coord-isco-8151/estimatedDurationMinutes :spinning-coord-isco-8151/completionRatio])
+    (:invariant "The actor pipeline must follow :intake -> :advise -> :govern -> :decide -> :commit; any deviation or skip of a pipeline stage is a structura")
+    (:meaning "actor"))
+
+  (class :spinning-coord-isco-8151/WindingMachine
+    (:extends [:kotoba/Resource])
+    (:implements [:spinning-coord-isco-8151/DomainGovernedArtifact])
+    (:primary-key :spinning-coord-isco-8151/entityId)
+    (:required [:spinning-coord-isco-8151/entityId :spinning-coord-isco-8151/machineLabel :spinning-coord-isco-8151/throughputRatePerHour :spinning-coord-isco-8151/maintenanceDue :spinning-coord-isco-8151/lastCalibrationAt :spinning-coord-isco-8151/operatingStatus])
+    (:invariant "The advisor must evaluate crew certification, machine availability and shift coverage before emitting a recommendation; recommendations with")
+    (:meaning "advisor"))
+
+  (class :spinning-coord-isco-8151/ShiftRoster
+    (:extends [:kotoba/Resource])
+    (:implements [:spinning-coord-isco-8151/DomainGovernedArtifact])
+    (:primary-key :spinning-coord-isco-8151/entityId)
+    (:required [:spinning-coord-isco-8151/entityId :spinning-coord-isco-8151/shiftLabel :spinning-coord-isco-8151/startTimestamp :spinning-coord-isco-8151/endTimestamp :spinning-coord-isco-8151/crewCount :spinning-coord-isco-8151/fullyStaffed])
+    (:invariant "All crew member records must carry a valid ISCO-08 code within the 8151 occupational family; records outside this scope are quarantined at i")
+    (:meaning "taxonomy-boundary"))
+
+  (class :spinning-coord-isco-8151/SupplyChainOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:spinning-coord-isco-8151/DomainGovernedArtifact])
+    (:primary-key :spinning-coord-isco-8151/entityId)
+    (:required [:spinning-coord-isco-8151/entityId :spinning-coord-isco-8151/orderReference :spinning-coord-isco-8151/materialType :spinning-coord-isco-8151/quantityUnits :spinning-coord-isco-8151/unitPrice :spinning-coord-isco-8151/dispatchedAt])
+    (:invariant "Every committed action must produce an immutable audit ledger entry with actor identity, timestamp and before/after state; missing ledger en")
+    (:meaning "audit-trail"))
+
+  (relation :spinning-coord-isco-8151/crewAssignedToTask
+    (:from :spinning-coord-isco-8151/SpinningCrewMember)
+    (:to :spinning-coord-isco-8151/MillTaskRecord)
+    (:foreign-key :spinning-coord-isco-8151/entityId))
+
+  (relation :spinning-coord-isco-8151/taskRunsOnMachine
+    (:from :spinning-coord-isco-8151/MillTaskRecord)
+    (:to :spinning-coord-isco-8151/WindingMachine)
+    (:foreign-key :spinning-coord-isco-8151/entityId))
+
+  (relation :spinning-coord-isco-8151/shiftCoversCrew
+    (:from :spinning-coord-isco-8151/ShiftRoster)
+    (:to :spinning-coord-isco-8151/SpinningCrewMember)
+    (:foreign-key :spinning-coord-isco-8151/entityId))
+
+  (relation :spinning-coord-isco-8151/shiftSchedulesMachine
+    (:from :spinning-coord-isco-8151/ShiftRoster)
+    (:to :spinning-coord-isco-8151/WindingMachine)
+    (:foreign-key :spinning-coord-isco-8151/entityId))
+
+  (relation :spinning-coord-isco-8151/orderFeedsTask
+    (:from :spinning-coord-isco-8151/SupplyChainOrder)
+    (:to :spinning-coord-isco-8151/MillTaskRecord)
+    (:foreign-key :spinning-coord-isco-8151/entityId))
+
+  (action :spinning-coord-isco-8151/assign-crew-to-task
+    (:target :spinning-coord-isco-8151/MillTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a qualified spinning crew member to a mill task record, validating certification level and shift coverage before commit."))
+
+  (action :spinning-coord-isco-8151/flag-machine-maintenance
+    (:target :spinning-coord-isco-8151/WindingMachine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the maintenanceDue flag on a winding machine and records the calibration timestamp, gating new task assignments until resolved."))
+
+  (action :spinning-coord-isco-8151/close-shift-roster
+    (:target :spinning-coord-isco-8151/ShiftRoster)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalises a shift roster by recording the end timestamp, computing crew count and marking fullyStaffed status for audit."))
+
+  (action :spinning-coord-isco-8151/dispatch-supply-order
+    (:target :spinning-coord-isco-8151/SupplyChainOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supply chain order as dispatched, recording the dispatch timestamp and triggering downstream task creation."))
+
+  (action :spinning-coord-isco-8151/update-task-progress
+    (:target :spinning-coord-isco-8151/MillTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the completionRatio on a mill task record, advancing the scheduling pipeline through the governor-gated decide step."))
+
+)
