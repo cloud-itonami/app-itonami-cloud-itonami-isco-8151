@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MillTaskRecord } from './MillTaskRecord.js';
-import type { ShiftRoster } from './ShiftRoster.js';
+import type { Isco8151ConceptNode } from './Isco8151ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WindingMachine {
+export namespace Isco8151CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCalibrationAt'
-    | 'machineLabel'
-    | 'maintenanceDue'
-    | 'operatingStatus'
-    | 'throughputRatePerHour'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shiftRosters: $SingleLinkAccessor<ShiftRoster>;
-    readonly tasksOnMachine: $SingleLinkAccessor<MillTaskRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8151ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace WindingMachine {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace WindingMachine {
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibrationAt'
+     *   display name: 'MappingRelation'
      */
-    readonly lastCalibrationAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly machineLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceDue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maintenanceDue: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingStatus'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operatingStatus: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputRatePerHour'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly throughputRatePerHour: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace WindingMachine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WindingMachine, WindingMachine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8151CrosswalkEdge, Isco8151CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WindingMachine.Props = keyof WindingMachine.Props,
-  > = $Osdk.Instance<WindingMachine, OPTIONS, K>;
+    K extends keyof Isco8151CrosswalkEdge.Props = keyof Isco8151CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8151CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WindingMachine.Props = keyof WindingMachine.Props,
+    K extends keyof Isco8151CrosswalkEdge.Props = keyof Isco8151CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WindingMachine extends $ObjectTypeDefinition {
+export interface Isco8151CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WindingMachine';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8151CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WindingMachine.ObjectSet;
-    props: WindingMachine.Props;
-    linksType: WindingMachine.Links;
-    strictProps: WindingMachine.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WindingMachine';
-    description: 'A physical fibre preparing, spinning or winding machine asset tracked for maintenance, throughput and scheduling.';
-    displayName: 'Winding Machine';
+    objectSet: Isco8151CrosswalkEdge.ObjectSet;
+    props: Isco8151CrosswalkEdge.Props;
+    linksType: Isco8151CrosswalkEdge.Links;
+    strictProps: Isco8151CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8151CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8151 concepts to external registries.';
+    displayName: 'ISCO-8151 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface WindingMachine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftRosters: $ObjectMetadata.Link<ShiftRoster, false>;
-      tasksOnMachine: $ObjectMetadata.Link<MillTaskRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8151ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface WindingMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface WindingMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibrationAt'
+       *   display name: 'MappingRelation'
        */
-      lastCalibrationAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      machineLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceDue'
+       *   display name: 'RepositoryAnchorId'
        */
-      maintenanceDue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingStatus'
+       *   display name: 'TargetConceptCode'
        */
-      operatingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputRatePerHour'
+       *   display name: 'TargetSchemeCode'
        */
-      throughputRatePerHour: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface WindingMachine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WindingMachine';
+    rid: 'ri.Isco8151CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WindingMachine = {
+export const Isco8151CrosswalkEdge = {
   type: 'object',
-  apiName: 'WindingMachine',
+  apiName: 'Isco8151CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WindingMachine',
+    rid: 'ri.Isco8151CrosswalkEdge',
   },
-} satisfies WindingMachine & { internalDoNotUseMetadata: { rid: string } } as WindingMachine;
+} satisfies Isco8151CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8151CrosswalkEdge;
